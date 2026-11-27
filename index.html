@@ -318,13 +318,24 @@
   .day-footer .stat .value{ font-family:'IBM Plex Mono', monospace; font-size:1.25rem; font-weight:600; }
 
   .ficha-card.resolver{ border-left-color:#C2410C; }
+  .kpi.clicavel, .stat.clicavel{ cursor:pointer; transition:transform .12s, box-shadow .12s; }
+  .kpi.clicavel:hover, .stat.clicavel:hover{ transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.08); }
+  .kpi .ver-mais{ color:var(--brand); font-weight:700; white-space:nowrap; }
+  tr.linha-clicavel{ cursor:pointer; } tr.linha-clicavel:hover td{ background:color-mix(in srgb, var(--brand) 5%, transparent); }
+  .passe-info{ font-size:.82rem; color:#6B21A8; background:#F3E8FF; border-radius:8px; padding:6px 10px; margin:8px 0 0; }
+  .link-bairros{ color:inherit; text-decoration:underline; font-weight:700; }
+  .hc-cli{ border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0; cursor:pointer; background:var(--surface); }
+  .hc-cli:hover{ border-color:var(--brand); }
+  .hc-ficha{ border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:10px 0; }
+  .hc-ficha table{ width:100%; font-size:.86rem; margin-top:8px; }
+  .hc-ficha td{ padding:4px 0; border-bottom:1px dashed var(--line); }
   .stamp.atraso{ background:color-mix(in srgb, #B91C1C 10%, #fff); color:#991B1B; }
   .aviso-fechamento{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; background:#FEF3C7; border:1px solid #F59E0B; color:#78350F; border-radius:12px; padding:10px 14px; margin:12px 0; font-size:.88rem; line-height:1.4; }
   .aviso-fechamento > div{ flex:1 1 220px; }
   .aviso-fechamento .ico{ flex:0 0 auto; color:#B45309; }
   .stamp.laranja{ background:color-mix(in srgb, #C2410C 12%, #fff); color:#9A3412; }
   .acoes-menores{ display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
-  .acoes-menores .btn{ flex:1 1 120px; min-height:34px; font-size:.8rem; color:var(--ink-soft); }
+  .acoes-menores .btn{ flex:1 1 90px; padding-left:8px; padding-right:8px; min-height:34px; font-size:.8rem; color:var(--ink-soft); }
   .badge.laranja{ background:color-mix(in srgb, #C2410C 12%, #fff); color:#9A3412; }
   .resolver-card .linha{ display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; }
   .resolver-card .info{ font-size:.86rem; color:var(--ink-soft); margin-top:4px; }
@@ -611,7 +622,7 @@
           <div class="stat"><span class="label">Fichas pagas hoje</span><span class="value" id="detalhe-pagas-hoje"></span></div>
           <div class="stat"><span class="label">Fichas remarcadas hoje</span><span class="value" id="detalhe-remarcadas-hoje"></span></div>
           <div class="stat"><span class="label">Não visitadas hoje</span><span class="value" id="detalhe-nao-visitadas-hoje"></span></div>
-          <div class="stat"><span class="label">Mudou / devolução hoje</span><span class="value" id="detalhe-resolver-hoje">0</span></div>
+          <div class="stat clicavel" role="button" onclick="irPara('resolver')" title="Ver clientes para resolver"><span class="label">Mudou / devolução hoje ›</span><span class="value" id="detalhe-resolver-hoje">0</span></div>
           <div class="stat"><span class="label">Total de fichas na carteira</span><span class="value" id="detalhe-total-carteira"></span></div>
         </div>
         <div id="conf-valores-container"></div>
@@ -721,12 +732,12 @@
     <!-- Histórico de fichas -->
     <div id="admin-fichas" class="admin-panel">
       <div class="section-title"><h2>Histórico de pagamentos por ficha</h2></div>
+      <div id="ficha-detalhe" class="card-block" style="display:none;"></div>
       <div class="vale-form"><input type="text" id="fichas-busca" placeholder="Buscar por nome ou nº da ficha" oninput="renderFichas()" style="flex:1;min-width:220px;"></div>
       <table>
         <thead><tr><th>Nº</th><th>Cliente</th><th>Mercadoria</th><th class="num">Total</th><th class="num">Pago</th><th class="num">Restante</th><th>Situação</th><th></th></tr></thead>
         <tbody id="tabela-fichas"></tbody>
       </table>
-      <div id="ficha-detalhe" class="card-block" style="display:none;"></div>
     </div>
 
     <!-- Atrasadas -->
@@ -734,7 +745,7 @@
       <div class="section-title"><h2>Fichas atrasadas</h2></div>
       <div class="acoes"><button class="btn ghost" onclick="exportar('atrasadas','print')">Imprimir</button><button class="btn ghost" onclick="exportar('atrasadas','csv')">Baixar planilha (CSV)</button><button class="btn primary" onclick="exportar('atrasadas','wpp')">Enviar por WhatsApp</button></div>
       <table>
-        <thead><tr><th>Nº</th><th>Cliente</th><th>Cobrador</th><th class="num">Restante</th><th class="num">Dias de atraso</th><th></th></tr></thead>
+        <thead><tr><th>Nº</th><th>Cliente</th><th>Bairro</th><th>Cobrador</th><th>Era para</th><th class="num">Restante</th><th class="num">Dias de atraso</th><th></th></tr></thead>
         <tbody id="tabela-atrasadas"></tbody>
       </table>
     </div>
@@ -1059,10 +1070,11 @@ function renderCobrador(){
   const lista = document.getElementById('lista-fichas');
   if(!cobrador){ lista.innerHTML = ''; return; }
   document.getElementById('rota-titulo').textContent = sessao && sessao.papel === 'cobrador' ? 'Minha rota de hoje' : 'Rota de ' + cobrador.nome;
-  document.getElementById('rota-data').textContent = maiuscula(formatDataExtenso(HOJE)) + (cobrador.bairros.length ? ' · ' + cobrador.bairros.join(', ') : '');
+  document.getElementById('rota-data').innerHTML = h(maiuscula(formatDataExtenso(HOJE))) + (cobrador.bairros.length === 1 ? ' · ' + h(cobrador.bairros[0]) : cobrador.bairros.length ? ` · <a href="#" class="link-bairros" onclick="verBairros('${cobrador.id}');return false;">${cobrador.bairros.length} bairros</a>` : '');
 
   const doDia = fichasDoDia(cobradorId);
-  const atrasadas = fichasAtrasadasRota(cobradorId), rota = atrasadas.concat(doDia);
+  const atrasadas = fichasAtrasadasRota(cobradorId);
+  const rota = aplicarPasses(cobradorId, atrasadas.concat(doDia));
   const enviado = enviosDia[cobradorId] === true;
   const posicao = new Map(rota.map((f, i) => [f, i + 1]));
   const busca = normalizaTxt(document.getElementById('busca-rota')?.value || '');
@@ -1124,6 +1136,27 @@ function enviarResultadoDia(){
   renderCobrador();
 }
 
+// ---------- Passe: a ficha vai para o fim da rota (fica só neste aparelho, vale para hoje) ----------
+function chavePasse(cobradorId){ return 'rc_passe_' + HOJE + '_' + cobradorId; }
+function lerPasses(cobradorId){ try { return JSON.parse(localStorage.getItem(chavePasse(cobradorId)) || '[]'); } catch(e){ return []; } }
+function gravarPasses(cobradorId, l){
+  try {
+    Object.keys(localStorage).forEach(k => { if(k.startsWith('rc_passe_') && !k.startsWith('rc_passe_' + HOJE)) localStorage.removeItem(k); });
+    localStorage.setItem(chavePasse(cobradorId), JSON.stringify(l));
+  } catch(e){}
+}
+function aplicarPasses(cobradorId, rota){
+  const l = lerPasses(cobradorId); if(!l.length) return rota;
+  const passou = f => f.status === 'pendente' && !f.pendencia && l.includes(f.numero);
+  return rota.filter(f => !passou(f)).concat(l.map(n => rota.find(f => f.numero === n && passou(f))).filter(Boolean));
+}
+function passarFicha(numero){
+  const id = document.getElementById('select-cobrador').value;
+  const l = lerPasses(id).filter(n => n !== numero); l.push(numero);
+  gravarPasses(id, l); renderCobrador();
+  if(typeof toast === 'function') toast('Ficha ' + numero + ' foi para o fim da rota.', true);
+}
+
 function renderFichaCard(f, enviado, pos){
   const c = clientes.find(x => x.id === f.clienteId) || {};
   const statusClass = f.pendencia ? 'resolver' : f.status === 'paga' ? 'paga' : (f.status === 'remarcada' ? 'remarcada' : '');
@@ -1151,7 +1184,9 @@ function renderFichaCard(f, enviado, pos){
       <button class="btn primary" onclick="abrirBaixa('${f.numero}')"><svg class="ico sm"><use href="#i-dinheiro"/></svg> Dar baixa</button>
       <button class="btn ghost" onclick="abrirRemarcar('${f.numero}')"><svg class="ico sm"><use href="#i-calendario"/></svg> Remarcar</button>
     </div>
+    ${lerPasses(f.cobradorId).includes(f.numero) ? '<div class="passe-info">Você passou aqui e não encontrou ninguém. Ela volta no fim da rota.</div>' : ''}
     <div class="acoes-menores">
+      <button class="btn ghost" onclick="passarFicha('${f.numero}')" title="Não encontrou ninguém: manda a ficha para o fim da rota"><svg class="ico sm"><use href="#i-ordem"/></svg> Passe</button>
       <button class="btn ghost" onclick="marcarPendencia('${f.numero}','mudou')"><svg class="ico sm"><use href="#i-casa"/></svg> Mudou</button>
       <button class="btn ghost" onclick="marcarPendencia('${f.numero}','devolucao')"><svg class="ico sm"><use href="#i-arquivo"/></svg> Devolução</button>
     </div>
@@ -1303,6 +1338,13 @@ function populateBairroSelect(){
 }
 // ---------- Cadastro de cobradores ----------
 let cobFichasAberto = null;
+function verBairros(cobradorId){
+  const c = cobradores.find(x => x.id === cobradorId); if(!c) return;
+  abrirModal({ titulo: 'Bairros de ' + h(c.nome), corpo: c.bairros.length
+      ? `<div>${c.bairros.slice().sort((a, b) => a.localeCompare(b)).map(b => `<span class="chip">${h(b)}</span>`).join('')}</div><p style="font-size:.85rem;color:var(--ink-soft);margin-top:10px;">${c.bairros.length} bairro(s). Para mudar, use Rotas por bairro.</p>`
+      : '<p>Nenhum bairro na rota.</p>',
+    botoes: [ { txt: 'Fechar', acao: m => m.fechar() } ] });
+}
 function renderCobradores(){
   const tbody = document.getElementById('tabela-cobradores');
   tbody.innerHTML = cobradores.map(c => {
@@ -1316,7 +1358,7 @@ function renderCobradores(){
       <td>${dia.length ? `<b>${dia.length}</b> ficha(s) <span class="badge ${pend ? 'wait' : 'ok'}">${pend ? pend + ' a cobrar' : 'todas visitadas'}</span>` : '<span class="badge neutro">nenhuma hoje</span>'}${semFech ? ` <span class="badge laranja">${semFech} dia(s) sem fechamento</span>` : ''}</td>
       <td class="num">${carteira}</td>
       <td class="num">${formatBRL(valorCarteira)}</td>
-      <td>${c.bairros.length ? c.bairros.map(b => `<span class="chip">${h(b)}</span>`).join('') : '—'}</td>
+      <td>${c.bairros.length ? `<button class="btn ghost pequeno" onclick="verBairros('${c.id}')"><svg class="ico sm"><use href="#i-mapa"/></svg> Bairros (${c.bairros.length})</button>` : '—'}</td>
       <td>${c.periodicidade === 'mensal' ? 'Por mês' : 'Por semana'}</td>
       <td>${c.ativo === false ? '<span class="badge neutro">Desativado</span>' : '<span class="badge ok">Ativo</span>'} <button class="btn ghost pequeno" onclick="alternarAtivoCobrador('${c.id}')">${c.ativo === false ? 'Reativar' : 'Desativar'}</button></td>
       <td><button class="btn ${cobFichasAberto === c.id ? 'primary' : 'ghost'} pequeno" onclick="verFichasDiaCobrador('${c.id}')"><svg class="ico sm"><use href="#i-olho"/></svg> Fichas de hoje</button></td>
@@ -2015,27 +2057,36 @@ function renderFichas(){
       <td><button class="btn ghost" onclick="verHistorico('${f.numero}')">Ver histórico</button> <button class="btn primary" onclick="abrirEdicao('${f.numero}')">Editar</button></td>
     </tr>`).join('') || '<tr><td colspan="8" style="color:var(--ink-soft);">Nenhuma ficha encontrada.</td></tr>';
 }
+// mostra a caixa de detalhe da ficha no topo da tela de fichas
+function caixaDetalheFicha(){
+  const box = document.getElementById('ficha-detalhe');
+  if(typeof irPara === 'function' && typeof UI !== 'undefined' && UI.pagina !== 'fichas') irPara('fichas');
+  box.style.display = 'block';
+  setTimeout(() => window.scrollTo({ top: 0, behavior: 'smooth' }), 30);
+  return box;
+}
 function verHistorico(numero){
   const f = fichas.find(x=>x.numero===numero);
   const pg = f.pagamentos || [];
-  const box = document.getElementById('ficha-detalhe');
-  box.style.display = 'block';
+  const box = caixaDetalheFicha();
   box.innerHTML = `<h3>Ficha ${f.numero} — ${clienteNome(f.clienteId)}</h3>
     <p style="font-size:.9rem;color:var(--ink-soft);">${f.mercadoria} · total ${formatBRL(f.valorTotal)} · parcela ${formatBRL(f.parcela)} · cobrador ${cobradorNome(f.cobradorId)}</p>
     <table><thead><tr><th>Data</th><th>Forma</th><th class="num">Valor</th><th></th></tr></thead><tbody>
     ${pg.length ? pg.map((x,i)=>`<tr><td>${dataBR(x.data)}${x.inicial ? ' (anterior ao sistema)' : ''}</td><td>${x.forma==='pix'?'Pix':x.forma==='dinheiro'?'Dinheiro':'—'}</td><td class="num mono">${formatBRL(x.valor)}</td><td>${x.inicial ? '' : `<button class="btn ghost" onclick="abrirCorrecao('${f.numero}',${i})">Corrigir</button> <button class="btn ghost" onclick="enviarRecibo('${f.numero}',${i})">Recibo</button>`}</td></tr>`).join('')
       : '<tr><td colspan="3" style="color:var(--ink-soft);">Nenhum pagamento registrado.</td></tr>'}
     </tbody></table>
-    <p class="mono">Pago ${formatBRL(f.valorPago)} · restante ${formatBRL(f.valorTotal - f.valorPago)}</p><div id="corrigir-area"></div>${f.cancelada ? '<p class="atraso">Ficha cancelada: ' + h(f.motivoCancelamento || '') + '</p>' : ''}`;
+    <p class="mono">Pago ${formatBRL(f.valorPago)} · restante ${formatBRL(f.valorTotal - f.valorPago)}</p><div id="corrigir-area"></div>${f.cancelada ? '<p class="atraso">Ficha cancelada: ' + h(f.motivoCancelamento || '') + '</p>' : ''}
+    <button class="btn ghost" onclick="document.getElementById('ficha-detalhe').style.display='none'">Fechar</button>`;
 }
 
 function renderAtrasadas(){
   const l = listaAtrasadas();
   document.getElementById('tabela-atrasadas').innerHTML = l.map(f=>`
-    <tr><td class="mono">${f.numero}</td><td>${clienteNome(f.clienteId)}</td><td>${cobradorNome(f.cobradorId)}</td>
+    <tr class="linha-clicavel" onclick="if(!event.target.closest('button')) verHistorico('${f.numero}')" title="Clique para ver o histórico da ficha"><td class="mono">${f.numero}</td><td><b>${h(clienteNome(f.clienteId))}</b></td><td>${h((clientes.find(x => x.id === f.clienteId) || {}).bairro || '—')}</td><td>${h(cobradorNome(f.cobradorId))}</td>
+    <td class="mono">${dataProxima(f) ? dataBR(dataProxima(f)) : '—'}</td>
     <td class="num mono">${formatBRL(f.valorTotal - f.valorPago)}</td><td class="num mono atraso">${diasAtraso(f)}</td>
-    <td><button class="btn ghost" onclick="trazerParaHoje('${f.numero}')">Trazer para hoje</button> <button class="btn ghost" onclick="lembrarCliente('${f.numero}')">Lembrar cliente</button></td></tr>`).join('')
-    || '<tr><td colspan="6" style="color:var(--ink-soft);">Nenhuma ficha atrasada.</td></tr>';
+    <td><button class="btn ghost" onclick="verHistorico('${f.numero}')">Ver histórico</button> <button class="btn ghost" onclick="trazerParaHoje('${f.numero}')">Trazer para hoje</button> <button class="btn ghost" onclick="lembrarCliente('${f.numero}')">Lembrar cliente</button></td></tr>`).join('')
+    || '<tr><td colspan="8" style="color:var(--ink-soft);">Nenhuma ficha atrasada.</td></tr>';
 }
 function trazerParaHoje(numero){
   const f = fichas.find(x=>x.numero===numero);
@@ -2204,8 +2255,7 @@ function trocarSenha(id){
 const esc = x => String(x ?? '').replace(/"/g, '&quot;');
 function abrirEdicao(numero){
   const f = fichas.find(x=>x.numero===numero), c = clientes.find(x=>x.id===f.clienteId) || {};
-  const box = document.getElementById('ficha-detalhe');
-  box.style.display = 'block';
+  const box = caixaDetalheFicha();
   box.innerHTML = `<h3>Editar ficha ${f.numero} — ${clienteNome(f.clienteId)}</h3>
     <div class="vale-form">
       <input type="text" id="ed-endereco" value="${esc(c.endereco)}" placeholder="Endereço" style="flex:3 1 220px;">
@@ -3051,7 +3101,8 @@ const MENU_COBRADOR = [
   { g: null, itens: [
     { id: 'home', t: 'Início', i: 'casa' },
     { id: 'rota', t: 'Rota de hoje', i: 'rota', d: 'Fichas para cobrar hoje' },
-    { id: 'organizar', t: 'Organizar rota', i: 'ordem', d: 'Ponha as fichas na ordem do seu caminho', acao: () => abrirOrganizador() } ] },
+    { id: 'organizar', t: 'Organizar rota', i: 'ordem', d: 'Ponha as fichas na ordem do seu caminho', acao: () => abrirOrganizador() },
+    { id: 'histcliente', t: 'Histórico de cliente', i: 'relogio', d: 'Busque o cliente e envie o histórico para ele', acao: () => abrirHistoricoCliente() } ] },
   { g: 'Minha conta', itens: [
     { id: 'perfil', t: 'Meu perfil', i: 'usuario', d: 'Nome, telefone e foto' },
     { id: 'senha', t: 'Mudar senha', i: 'chave', d: 'Troque sua senha de acesso', acao: () => abrirMinhaSenha() },
@@ -3555,7 +3606,7 @@ function blocosHTML(){
   return itensMenu().filter(it => it.id !== 'home').map(it =>
     `<button class="bloco" onclick="clicarMenu('${it.id}')">${q[it.id] ? `<span class="qtd">${q[it.id]}</span>` : ''}<span class="bi">${ico(it.i)}</span><b>${it.t}</b><span>${it.d || ''}</span></button>`).join('');
 }
-function kpi(rot, i, val, det, cls){ return `<div class="kpi${cls ? ' ' + cls : ''}"><div class="rot">${ico(i)}${rot}</div><div class="val">${val}</div><div class="det">${det || ''}</div></div>`; }
+function kpi(rot, i, val, det, cls, ir){ return `<div class="kpi${cls ? ' ' + cls : ''}${ir ? ' clicavel' : ''}"${ir ? ` role="button" tabindex="0" onclick="irPara('${ir}')" title="Clique para ver"` : ''}><div class="rot">${ico(i)}${rot}</div><div class="val">${val}</div><div class="det">${det || ''}${ir ? ' <span class="ver-mais">ver ›</span>' : ''}</div></div>`; }
 function renderHome(){
   const v = document.getElementById('view-home');
   if(!v) return;
@@ -3577,10 +3628,10 @@ function renderHome(){
       ${kpi('Cobrado hoje', 'dinheiro', formatBRL(pix + din), hoje.length + ' pagamento(s)', 'destaque')}
       ${kpi('Pix hoje', 'pix', formatBRL(pix), 'confira no banco')}
       ${kpi('Dinheiro hoje', 'carteira', formatBRL(din), 'a receber dos cobradores')}
-      ${kpi('Fichas de hoje', 'ficha', (doDia.length - pend) + ' / ' + doDia.length, pend + ' ainda a cobrar')}
-      ${kpi('Resultados do dia', 'conferir', enviados + ' / ' + ativos.length, aguard ? aguard + ' aguardando sua conferência' : 'cobradores que já enviaram', aguard ? 'alerta' : '')}
-      ${kpi('Atrasadas', 'alerta', String(atrasadas), 'fichas com cobrança vencida', atrasadas ? 'alerta' : '')}
-      ${kpi('Para resolver', 'pino', String(nResolver), 'clientes que mudaram ou devolveram', nResolver ? 'alerta' : '')}
+      ${kpi('Fichas de hoje', 'ficha', (doDia.length - pend) + ' / ' + doDia.length, pend + ' ainda a cobrar', '', 'cobradores')}
+      ${kpi('Resultados do dia', 'conferir', enviados + ' / ' + ativos.length, aguard ? aguard + ' aguardando sua conferência' : 'cobradores que já enviaram', aguard ? 'alerta' : '', 'conferencia')}
+      ${kpi('Atrasadas', 'alerta', String(atrasadas), 'fichas com cobrança vencida', atrasadas ? 'alerta' : '', 'atrasadas')}
+      ${kpi('Para resolver', 'pino', String(nResolver), 'clientes que mudaram ou devolveram', nResolver ? 'alerta' : '', 'resolver')}
     </div>
     <div class="titulo-sec">Menu</div>
     <div class="blocos">${blocosHTML()}</div>
@@ -3624,13 +3675,94 @@ function homeCobrador(){
       <div class="linha-v"><span>Pix <b>${formatBRL(pix)}</b></span><span>Dinheiro a entregar <b>${formatBRL(tot - pix)}</b></span></div>
       <div class="progresso"><div style="width:${dia.length ? Math.round(feitas / dia.length * 100) : 0}%"></div></div>
       <div class="prog-txt">${feitas} de ${dia.length} ficha(s) visitada(s)${atras ? ` · <b>${atras} atrasada(s)</b> na rota` : ''}</div>
-      <div class="acoes" style="margin:14px 0 0;"><button class="btn" onclick="irPara('rota')">${ico('rota', 'sm')} Abrir rota de hoje</button><button class="btn" onclick="abrirOrganizador()">${ico('ordem', 'sm')} Organizar rota</button></div>
+      <div class="acoes" style="margin:14px 0 0;"><button class="btn" onclick="irPara('rota')">${ico('rota', 'sm')} Abrir rota de hoje</button><button class="btn" onclick="abrirOrganizador()">${ico('ordem', 'sm')} Organizar rota</button><button class="btn" onclick="abrirHistoricoCliente()">${ico('relogio', 'sm')} Histórico de cliente</button></div>
     </div>
     ${agenda ? `<div class="titulo-sec">Próximos dias</div><div style="margin:0 0 20px;">${agenda}</div>` : ''}
     <div class="titulo-sec">Menu</div>
     <div class="blocos">${blocosHTML()}</div>`;
 }
 
+
+// ---------- Histórico de cliente (cobrador busca por nome ou endereço e envia para o cliente) ----------
+// resultado: [{ id, nome, endereco, numero_casa, bairro, telefone, fichas:[{ numero, mercadoria, valor_total, valor_pago, parcela, quitada, cancelada, criada_em, proxima, pagamentos:[{data, valor, forma, inicial}] }] }]
+async function buscarHistoricoCliente(busca){   // versão local (demonstração); no modo real vem do servidor
+  const b = normalizaTxt(busca), meu = sessao && sessao.papel === 'cobrador' ? sessao.id : null;
+  return clientes.filter(c => {
+    const fs = fichas.filter(f => f.clienteId === c.id);
+    if(meu && !fs.some(f => f.cobradorId === meu)) return false;
+    return normalizaTxt(c.nome).includes(b) || normalizaTxt([c.endereco, c.numeroCasa, c.bairro].join(' ')).includes(b) || fs.some(f => f.numero === busca.trim() || String(parseInt(f.numero, 10)) === busca.trim());
+  }).slice(0, 15).map(c => ({ id: c.id, nome: c.nome, endereco: c.endereco, numero_casa: c.numeroCasa, bairro: c.bairro, telefone: c.telefone,
+    fichas: fichas.filter(f => f.clienteId === c.id).map(f => ({ numero: f.numero, mercadoria: f.mercadoria, valor_total: f.valorTotal, valor_pago: f.valorPago, parcela: f.parcela,
+      quitada: !!f.quitada, cancelada: !!f.cancelada, proxima: dataProxima(f) || f.proximaData || null,
+      pagamentos: (f.pagamentos || []).map(p => ({ data: p.data, valor: p.valor, forma: p.forma, inicial: !!p.inicial })) })) }));
+}
+let HC = { lista: [], atual: null, timer: null, seq: 0 };
+function abrirHistoricoCliente(){
+  HC = { lista: [], atual: null, timer: null, seq: 0 };
+  abrirModal({ titulo: 'Histórico de cliente', largo: true,
+    corpo: `<input type="search" id="hc-busca" placeholder="Nome, rua ou nº da ficha" autocomplete="off" oninput="hcDigitou()" style="width:100%;">
+      <p style="font-size:.82rem;color:var(--ink-soft);margin:6px 0 0;">Digite pelo menos 3 letras.${sessao && sessao.papel === 'cobrador' ? ' Aparecem os clientes da sua carteira.' : ''}</p>
+      <div id="hc-res"></div>` });
+}
+function hcDigitou(){
+  clearTimeout(HC.timer);
+  const b = document.getElementById('hc-busca').value.trim(), res = document.getElementById('hc-res');
+  if(b.length < 3){ res.innerHTML = ''; return; }
+  res.innerHTML = '<p style="color:var(--ink-soft);">Buscando…</p>';
+  HC.timer = setTimeout(async () => {
+    const meu = ++HC.seq;
+    try {
+      const l = await buscarHistoricoCliente(b);
+      if(meu !== HC.seq || !document.getElementById('hc-res')) return;
+      HC.lista = l || [];
+      res.innerHTML = HC.lista.length ? HC.lista.map((c, i) => `<div class="hc-cli" onclick="hcVer(${i})"><b>${h(c.nome)}</b><div style="font-size:.85rem;color:var(--ink-soft);">${h([[c.endereco, c.numero_casa].filter(Boolean).join(', '), c.bairro].filter(Boolean).join(' · ') || 'sem endereço')} · ${(c.fichas || []).length} ficha(s)</div></div>`).join('')
+        : '<p style="color:var(--ink-soft);">Nenhum cliente encontrado.</p>';
+    } catch(e){ if(meu === HC.seq && document.getElementById('hc-res')) res.innerHTML = `<p class="erro-txt">${h(e.message || String(e))}</p>`; }
+  }, 350);
+}
+const hcNum = n => /^\d+$/.test(String(n)) ? String(n).padStart(6, '0') : String(n);
+function hcSituacao(f){ return f.cancelada ? 'Encerrada' : f.quitada ? 'Quitada' : 'Em aberto'; }
+function hcVer(i){
+  const c = HC.lista[i]; if(!c) return; HC.atual = c;
+  const fs = (c.fichas || []).slice().sort((a, b) => (a.quitada || a.cancelada) - (b.quitada || b.cancelada) || parseInt(b.numero, 10) - parseInt(a.numero, 10));
+  const res = document.getElementById('hc-res');
+  res.innerHTML = `<button class="btn ghost pequeno" onclick="hcDigitou()" style="margin:10px 0 4px;">‹ Voltar à busca</button>
+    <h3 style="margin:6px 0 2px;">${h(c.nome)}</h3>
+    <div style="font-size:.88rem;color:var(--ink-soft);">${h([[c.endereco, c.numero_casa].filter(Boolean).join(', '), c.bairro].filter(Boolean).join(' · '))}${c.telefone ? ' · ' + h(c.telefone) : ''}</div>
+    ${fs.map(f => { const pg = (f.pagamentos || []), rest = Math.max(0, (+f.valor_total) - (+f.valor_pago));
+      return `<div class="hc-ficha"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><b>Ficha nº ${hcNum(f.numero)} · ${h(f.mercadoria || '')}</b><span class="badge ${f.quitada && !f.cancelada ? 'ok' : f.cancelada ? 'neutro' : 'wait'}">${hcSituacao(f)}</span></div>
+        <div class="mono" style="font-size:.86rem;margin-top:4px;">Total ${formatBRL(+f.valor_total)} · Pago ${formatBRL(+f.valor_pago)} · <b>Falta ${formatBRL(rest)}</b>${!f.quitada && !f.cancelada && f.proxima && f.proxima >= HOJE ? ' · Próxima ' + dataBR(f.proxima) : ''}</div>
+        <table>${pg.length ? pg.map(p => `<tr><td class="mono">${dataBR(p.data)}</td><td>${p.inicial ? 'Pago antes do sistema' : formaTxt(p.forma)}</td><td class="num mono">${formatBRL(+p.valor)}</td></tr>`).join('') : '<tr><td style="color:var(--ink-soft);">Nenhum pagamento ainda.</td></tr>'}</table></div>`; }).join('') || '<p>Nenhuma ficha.</p>'}
+    <div class="acoes" style="margin-top:12px;">
+      <button class="btn primary" onclick="hcEnviar('wpp')">${ico('mensagem', 'sm')} Enviar pelo WhatsApp</button>
+      ${navigator.share ? `<button class="btn ghost" onclick="hcEnviar('share')">Compartilhar</button>` : ''}
+      <button class="btn ghost" onclick="hcEnviar('copiar')">Copiar texto</button>
+    </div>`;
+  res.scrollIntoView({ block: 'start' });
+}
+function hcTexto(c){
+  const fs = (c.fichas || []).slice().sort((a, b) => parseInt(a.numero, 10) - parseInt(b.numero, 10));
+  const linhas = [`*Histórico do cliente — ${EMPRESA.nome}*`, `Cliente: ${c.nome}`];
+  const end = [[c.endereco, c.numero_casa].filter(Boolean).join(', '), c.bairro].filter(Boolean).join(' · ');
+  if(end) linhas.push('Endereço: ' + end);
+  fs.forEach(f => {
+    const rest = Math.max(0, (+f.valor_total) - (+f.valor_pago));
+    linhas.push('', `*Ficha nº ${hcNum(f.numero)}* — ${f.mercadoria || ''} (${hcSituacao(f)})`,
+      `Total ${formatBRL(+f.valor_total)} · Pago ${formatBRL(+f.valor_pago)} · Falta ${formatBRL(rest)}`);
+    (f.pagamentos || []).forEach(p => linhas.push(`• ${dataBR(p.data)} — ${formatBRL(+p.valor)} (${p.inicial ? 'antes do sistema' : formaTxt(p.forma)})`));
+    if(!f.quitada && !f.cancelada && f.proxima && f.proxima >= HOJE) linhas.push('Próxima cobrança: ' + dataBR(f.proxima));
+  });
+  linhas.push('', 'Gerado em ' + dataBR(HOJE) + '.');
+  return linhas.join('\n');
+}
+async function hcEnviar(como){
+  const c = HC.atual; if(!c) return;
+  const txt = hcTexto(c);
+  if(como === 'wpp') abrirWpp(c.telefone, txt);
+  else if(como === 'share'){ try { await navigator.share({ title: 'Histórico de ' + c.nome, text: txt }); } catch(e){} }
+  else { try { await navigator.clipboard.writeText(txt); toast('Histórico copiado. É só colar na conversa.', true); } catch(e){ toast('Não deu para copiar neste aparelho.'); } }
+  if(typeof registrar === 'function') try { registrar('Histórico enviado ao cliente', h(c.nome)); } catch(e){}
+}
 
 // ---------- Mudou / Devolução (cobrador) e Clientes para resolver (administrador) ----------
 const TIPO_TXT = { mudou: 'Cliente mudou', devolucao: 'Devolução' };
@@ -3712,6 +3844,7 @@ function renderResolver(){
         <div class="acoes" style="margin:0;">
           <button class="btn primary" onclick="abrirRetomar('${f.numero}')"><svg class="ico sm"><use href="#i-lapis"/></svg> Editar e voltar à cobrança</button>
           <button class="btn ghost" onclick="abrirEncerrar('${f.numero}')"><svg class="ico sm"><use href="#i-check"/></svg> Resolvida (encerrar)</button>
+          <button class="btn ghost" onclick="verHistorico('${f.numero}')"><svg class="ico sm"><use href="#i-relogio"/></svg> Ver histórico</button>
         </div></div></div>`;
   }).join('') || '<div class="card-block" style="color:var(--ink-soft);text-align:center;">Nenhum cliente para resolver. 👍</div>';
 }
@@ -4388,6 +4521,11 @@ enviarDiasAtrasados = function(){
 aplicarConferirDia = async function(cobradorId, data, entregue){
   return acaoServidor(() => rpc('conferir_dia', { p_cobrador: cobradorId, p_data: data, p_entregue: entregue }), { todos: true });
 };
+buscarHistoricoCliente = async function(busca){
+  if(!navigator.onLine) throw new Error('Sem internet. O histórico do cliente precisa de conexão.');
+  try { return await rpc('historico_cliente', { p_busca: busca }); }
+  catch(e){ throw new Error(/historico_cliente/.test(e.message || '') ? 'O banco ainda não foi atualizado (atualização 3.4).' : (e.message || 'Não foi possível buscar agora.')); }
+};
 const _sp = salvarProximaData;
 salvarProximaData = function(numero){
   if(!eu || eu.papel !== 'cobrador') return _sp(numero);
@@ -4404,7 +4542,7 @@ renderCobrador = function(){
 
 // ---------- registro de alterações: o banco guarda; aqui só os avisos de WhatsApp ----------
 registrar = function(acao, detalhe){
-  if(eu && (acao === 'Recibo enviado' || acao === 'Lembrete enviado')) db.rpc('registrar_evento', { p_acao: acao, p_detalhe: desh(detalhe) }).then(() => {}, () => {});
+  if(eu && (acao === 'Recibo enviado' || acao === 'Lembrete enviado' || acao === 'Histórico enviado ao cliente')) db.rpc('registrar_evento', { p_acao: acao, p_detalhe: desh(detalhe) }).then(() => {}, () => {});
 };
 
 // ---------- ações do administrador ----------
