@@ -8,7 +8,7 @@
 <title>Rota Certa — Sistema de Cobrança</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
 <style>
   :root{
     --brand: #23714F;
@@ -45,12 +45,12 @@
   html{ -webkit-text-size-adjust:100%; }
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family:'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-size:15px; line-height:1.45; min-height:100vh;
   }
   h1,h2,h3,h4{ margin:0; font-weight:700; letter-spacing:-.01em; }
   a{ color:var(--brand); }
-  .mono{ font-family:'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric:tabular-nums; }
+  .mono{ font-family:'Nunito Sans', system-ui, sans-serif; font-variant-numeric:tabular-nums; }
   .ico{ width:20px; height:20px; flex-shrink:0; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
   .ico.sm{ width:16px; height:16px; }
   .ico.lg{ width:26px; height:26px; }
@@ -174,7 +174,7 @@
   tbody td{ padding:12px 14px; border-bottom:1px solid var(--line); font-size:.9rem; vertical-align:middle; }
   tbody tr:last-child td{ border-bottom:none; }
   tbody tr:hover td{ background:color-mix(in srgb, var(--brand) 3%, #fff); }
-  td.num, th.num{ font-family:'IBM Plex Mono', monospace; text-align:right; white-space:nowrap; }
+  td.num, th.num{ font-family:'Nunito Sans', system-ui, sans-serif; text-align:right; white-space:nowrap; }
   .card-block .tabela-wrap, .card-block > table{ box-shadow:none; }
 
   .badge{ display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:999px; font-size:.74rem; font-weight:700; white-space:nowrap; }
@@ -208,10 +208,10 @@
   .detalhe-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; }
   .detalhe-grid .stat, .stat-box{ background:var(--brand-softer); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:2px; }
   .detalhe-grid .stat .label, .stat-box .label{ font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); font-weight:700; }
-  .detalhe-grid .stat .value, .stat-box .value{ font-family:'IBM Plex Mono', monospace; font-size:1.25rem; font-weight:600; color:var(--ink); }
+  .detalhe-grid .stat .value, .stat-box .value{ font-family:'Nunito Sans', system-ui, sans-serif; font-size:1.25rem; font-weight:600; color:var(--ink); }
   .conf-valores{ margin-top:16px; padding-top:16px; border-top:1px dashed var(--line-strong); }
   .conf-valores .linha{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 0; font-size:.9rem; }
-  .conf-valores input[type=number]{ width:150px; text-align:right; font-family:'IBM Plex Mono', monospace; }
+  .conf-valores input[type=number]{ width:150px; text-align:right; font-family:'Nunito Sans', system-ui, sans-serif; }
   .diferenca-alerta, .diferenca-ok{ margin-top:10px; padding:11px 14px; border-radius:10px; font-size:.86rem; font-weight:600; }
   .diferenca-alerta{ background:color-mix(in srgb, var(--bad) 10%, #fff); color:var(--bad); }
   .diferenca-ok{ background:color-mix(in srgb, var(--ok) 10%, #fff); color:var(--ok); }
@@ -228,7 +228,7 @@
   .kpi{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:6px; }
   .kpi .rot{ display:flex; align-items:center; gap:8px; font-size:.78rem; font-weight:700; color:var(--ink-soft); }
   .kpi .rot .ico{ width:18px; height:18px; color:var(--brand); }
-  .kpi .val{ font-family:'IBM Plex Mono', monospace; font-size:1.5rem; font-weight:600; letter-spacing:-.02em; }
+  .kpi .val{ font-family:'Nunito Sans', system-ui, sans-serif; font-size:1.5rem; font-weight:600; letter-spacing:-.02em; }
   .kpi .det{ font-size:.78rem; color:var(--ink-muted); }
   .kpi.destaque{ background:var(--brand); border-color:var(--brand); color:#fff; }
   .kpi.destaque .rot, .kpi.destaque .det, .kpi.destaque .rot .ico{ color:color-mix(in srgb, #fff 82%, var(--brand)); }
@@ -253,13 +253,13 @@
   .grafico .barra.hoje{ fill:var(--brand-dark); }
   .grafico svg:hover .barra{ opacity:.55; }
   .grafico svg .alvo:hover + .barra, .grafico svg .barra:hover{ opacity:1; }
-  .grafico .eixo{ font-size:11px; fill:var(--ink-muted); font-family:'Plus Jakarta Sans', sans-serif; }
-  .grafico .rot-barra{ font-size:11.5px; fill:var(--ink); font-family:'Plus Jakarta Sans', sans-serif; font-weight:600; }
-  .grafico .val-barra{ font-size:11.5px; fill:var(--ink-soft); font-family:'IBM Plex Mono', monospace; }
+  .grafico .eixo{ font-size:11px; fill:var(--ink-muted); font-family:'Nunito Sans', sans-serif; }
+  .grafico .rot-barra{ font-size:11.5px; fill:var(--ink); font-family:'Nunito Sans', sans-serif; font-weight:600; }
+  .grafico .val-barra{ font-size:11.5px; fill:var(--ink-soft); font-family:'Nunito Sans', system-ui, sans-serif; }
   .grafico .grade{ stroke:var(--line); stroke-width:1; }
   .grafico .vazio{ padding:30px 0; text-align:center; color:var(--ink-muted); font-size:.88rem; }
   .dica{ position:fixed; z-index:400; pointer-events:none; background:var(--ink); color:#fff; padding:7px 10px; border-radius:8px; font-size:.8rem; box-shadow:var(--shadow-lg); display:none; white-space:nowrap; }
-  .dica b{ font-family:'IBM Plex Mono', monospace; }
+  .dica b{ font-family:'Nunito Sans', system-ui, sans-serif; }
 
   /* ===== cobrador ===== */
   .cobrador-select{ display:flex; align-items:center; gap:10px; margin-bottom:14px; font-size:.88rem; color:var(--ink-soft); flex-wrap:wrap; }
@@ -271,9 +271,9 @@
   .resumo-dia .topo{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; }
   .resumo-dia h2{ font-size:1.3rem; }
   .resumo-dia .data{ font-size:.85rem; opacity:.8; margin-top:2px; }
-  .resumo-dia .total{ font-family:'IBM Plex Mono', monospace; font-size:2rem; font-weight:600; letter-spacing:-.02em; margin-top:12px; }
+  .resumo-dia .total{ font-family:'Nunito Sans', system-ui, sans-serif; font-size:2rem; font-weight:600; letter-spacing:-.02em; margin-top:12px; }
   .resumo-dia .linha-v{ display:flex; gap:22px; flex-wrap:wrap; font-size:.85rem; margin-top:6px; opacity:.92; }
-  .resumo-dia .linha-v b{ font-family:'IBM Plex Mono', monospace; }
+  .resumo-dia .linha-v b{ font-family:'Nunito Sans', system-ui, sans-serif; }
   .progresso{ height:8px; background:rgba(255,255,255,.25); border-radius:99px; overflow:hidden; margin-top:14px; }
   .progresso div{ height:100%; background:#fff; border-radius:99px; transition:width .4s ease; }
   .resumo-dia .prog-txt{ font-size:.8rem; margin-top:6px; opacity:.85; }
@@ -293,11 +293,11 @@
   .ficha-card.paga .ficha-top{ opacity:.75; }
   .ficha-card.remarcada{ border-left-color:var(--ink-muted); }
   .ficha-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-  .ficha-num{ font-family:'IBM Plex Mono', monospace; font-size:.74rem; color:var(--ink-muted); letter-spacing:.03em; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .ficha-num{ font-family:'Nunito Sans', system-ui, sans-serif; font-size:.74rem; color:var(--ink-muted); letter-spacing:.03em; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
   .pos{ display:inline-flex; align-items:center; justify-content:center; min-width:26px; height:22px; padding:0 6px; border-radius:7px; background:var(--brand-soft); color:var(--brand-dark); font-weight:700; font-size:.74rem; }
   .ficha-card h3{ font-size:1.08rem; margin-top:4px; }
   .ficha-endereco{ font-size:.86rem; color:var(--ink-soft); margin-top:3px; }
-  .ficha-valor{ font-family:'IBM Plex Mono', monospace; font-size:1.3rem; font-weight:600; color:var(--ink); white-space:nowrap; text-align:right; }
+  .ficha-valor{ font-family:'Nunito Sans', system-ui, sans-serif; font-size:1.3rem; font-weight:600; color:var(--ink); white-space:nowrap; text-align:right; }
   .stamp{
     display:inline-flex; align-items:center; gap:6px; margin-top:10px; border-radius:999px; padding:4px 12px; font-size:.74rem; font-weight:800; letter-spacing:.03em;
     background:color-mix(in srgb, var(--ok) 12%, #fff); color:var(--ok);
@@ -315,7 +315,7 @@
   .day-footer{ display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin-top:18px; }
   .day-footer .stat{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; display:flex; flex-direction:column; gap:3px; box-shadow:var(--shadow); }
   .day-footer .stat .label{ font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); font-weight:700; }
-  .day-footer .stat .value{ font-family:'IBM Plex Mono', monospace; font-size:1.25rem; font-weight:600; }
+  .day-footer .stat .value{ font-family:'Nunito Sans', system-ui, sans-serif; font-size:1.25rem; font-weight:600; }
 
   .ficha-card.resolver{ border-left-color:#C2410C; }
   .kpi.clicavel, .stat.clicavel{ cursor:pointer; transition:transform .12s, box-shadow .12s; }
@@ -350,7 +350,7 @@
   .org-item.arrastando{ box-shadow:var(--shadow-lg); border-color:var(--brand); position:relative; z-index:5; background:var(--brand-softer); }
   .org-item .alca{ width:38px; height:44px; display:flex; align-items:center; justify-content:center; color:var(--ink-muted); cursor:grab; touch-action:none; border-radius:8px; flex-shrink:0; }
   .org-item .alca:active{ cursor:grabbing; background:var(--brand-soft); }
-  .org-item .num{ font-family:'IBM Plex Mono', monospace; font-weight:700; color:var(--brand-dark); min-width:30px; text-align:center; }
+  .org-item .num{ font-family:'Nunito Sans', system-ui, sans-serif; font-weight:700; color:var(--brand-dark); min-width:30px; text-align:center; }
   .org-item .txt{ flex:1; min-width:0; }
   .org-item .txt b{ display:block; font-size:.92rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .org-item .txt span{ display:block; font-size:.78rem; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -453,9 +453,107 @@
   }
   .admin-panel{ display:none; }
   .admin-panel.active{ display:block; animation:aparecer .22s ease; }
+
+  /* =====================================================================
+     VISUAL "SOL FORTE" — azul + laranja, letras maiores, botões grandes
+     ===================================================================== */
+  :root{
+    --brand:#163A8C;
+    --accent:#F28C1E; --accent-dark:#D97706; --accent-ink:#1F1300;
+    --bg:#F3F6FC; --ink:#0E1B3D; --ink-soft:#3F4A63; --ink-muted:#5B6680;
+    --line:#E1E6F2; --line-strong:#C9D2E6;
+    --ok:#15803D; --bad:#B42318; --warn:#B45309;
+    --radius:20px; --radius-sm:14px;
+    --shadow:0 1px 2px rgba(14,27,61,.05), 0 6px 20px rgba(14,27,61,.07);
+    --shadow-lg:0 14px 44px rgba(14,27,61,.22);
+  }
+  body{ font-size:16px; font-variant-numeric:tabular-nums; }
+  h1,h2,h3,h4{ font-weight:800; }
+  .mono, td.num, th.num{ font-variant-numeric:tabular-nums; }
+  .kpi .val, .ficha-valor, .resumo-dia .total, .detalhe-grid .stat .value, .stat-box .value, .day-footer .stat .value{ font-weight:900; letter-spacing:-.01em; }
+
+  /* botões: a ação principal é laranja e grande */
+  .btn{ min-height:48px; border-radius:var(--radius-sm); font-size:.95rem; font-weight:800; padding:10px 20px; }
+  .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); box-shadow:0 4px 14px rgba(242,140,30,.32); }
+  .btn.primary:hover{ background:var(--accent-dark); border-color:var(--accent-dark); }
+  .btn.ghost{ background:#fff; }
+  .btn.pequeno{ min-height:38px; font-size:.84rem; border-radius:12px; }
+  input[type=text], input[type=number], input[type=password], input[type=date], input[type=tel], input[type=search], select, textarea{ min-height:48px; border-radius:var(--radius-sm); font-size:1rem; }
+  label.campo{ font-size:.84rem; }
+
+  /* menu lateral e topo */
+  .sb-item{ font-size:.95rem; padding:11px 12px; border-radius:12px; }
+  .sb-item.ativo{ background:var(--brand); color:#fff; }
+  .sb-item.ativo .ico{ stroke:#fff; }
+  .sb-logo{ border-radius:14px; }
+  .topbar h1{ font-weight:900; }
+
+  /* cartões */
+  .card-block, .cartao{ border-radius:var(--radius); }
+  .kpi{ border-radius:var(--radius); padding:18px; }
+  .kpi .rot{ font-size:.85rem; }
+  .kpi .val{ font-size:1.8rem; }
+  .kpi.destaque{ background:var(--brand); }
+  .bloco{ border-radius:var(--radius); }
+  .bloco .bi{ background:#EEF2FB; color:var(--brand); border-radius:14px; }
+  .bloco b{ font-size:1rem; font-weight:800; }
+  thead th{ background:#EEF2FB; color:var(--ink-soft); font-size:.74rem; }
+  tbody td{ font-size:.95rem; }
+  .badge{ font-size:.78rem; padding:4px 11px; }
+  .filtros button{ padding:9px 16px; font-size:.88rem; }
+  .filtros button.ativo{ background:var(--brand); border-color:var(--brand); }
+
+  /* resumo do dia do cobrador */
+  .resumo-dia{ background:var(--brand); border-radius:24px; padding:22px; box-shadow:0 12px 32px color-mix(in srgb, var(--brand) 30%, transparent); }
+  .resumo-dia h2{ font-size:1.45rem; font-weight:900; }
+  .resumo-dia .data{ font-size:.92rem; opacity:.9; }
+  .resumo-dia .total{ font-size:2.4rem; margin-top:14px; }
+  .resumo-dia .linha-v{ gap:10px; opacity:1; }
+  .resumo-dia .linha-v > *{ background:rgba(255,255,255,.14); border-radius:12px; padding:8px 12px; font-size:.9rem; }
+  .progresso{ height:10px; background:rgba(255,255,255,.22); }
+  .progresso div{ background:var(--accent); }
+  .resumo-dia .prog-txt{ font-size:.88rem; opacity:.95; }
+  .resumo-dia .btn{ background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.3); color:#fff; }
+  .resumo-dia .btn.primary{ background:var(--accent); border-color:var(--accent); color:var(--accent-ink); }
+
+  /* ficha do cobrador */
+  .ficha-card{ border:2px solid var(--line); border-left-width:2px; border-radius:22px; padding:18px; }
+  .ficha-card.paga{ border-color:color-mix(in srgb, var(--ok) 35%, var(--line)); background:color-mix(in srgb, var(--ok) 4%, #fff); }
+  .ficha-card.remarcada{ border-color:var(--line); background:#F7F9FD; }
+  .ficha-card.resolver{ border-color:color-mix(in srgb, #C2410C 40%, var(--line)); background:color-mix(in srgb, #C2410C 4%, #fff); }
+  .ficha-card h3{ font-size:1.3rem; font-weight:900; }
+  .ficha-endereco{ font-size:.95rem; }
+  .ficha-num{ font-size:.8rem; font-weight:700; }
+  .pos{ background:var(--brand); color:#fff; border-radius:8px; height:24px; min-width:28px; font-size:.8rem; }
+  .ficha-valor{ font-size:1.6rem; }
+  .stamp{ font-size:.8rem; padding:5px 13px; }
+  .atalhos{ gap:8px; }
+  .atalho{ border:0; background:#EEF2FB; color:var(--brand); border-radius:14px; padding:10px 14px; font-size:.88rem; font-weight:800; }
+  .atalho:hover{ background:color-mix(in srgb, var(--brand) 14%, #fff); color:var(--brand); }
+  .ficha-actions .btn{ min-height:56px; font-size:1.05rem; flex:1 1 140px; }
+  .ficha-actions .btn.primary{ flex:2 1 180px; }
+  .acoes-menores .btn{ min-height:44px; font-size:.86rem; background:#EEF2FB; border-color:#EEF2FB; color:var(--brand); }
+  .acoes-menores .btn:hover{ background:color-mix(in srgb, var(--brand) 14%, #fff); }
+
+  /* abertura e login */
+  #tela-abrindo{ background:var(--brand); color:#fff; }
+  #tela-abrindo div[style]{ color:#D6E0F7 !important; }
+  #tela-abrindo .sb-logo{ width:112px; height:112px; border-radius:28px; font-size:2.2rem; background:transparent; box-shadow:0 18px 40px rgba(0,0,0,.28); }
+  #tela-abrindo .sb-logo svg, .login-logo .sb-logo svg{ width:100%; height:100%; display:block; }
+  #tela-abrindo .gira{ border-color:rgba(255,255,255,.25); border-top-color:var(--accent); width:34px; height:34px; border-width:4px; }
+  .tela-cheia{ background:var(--brand); }
+  .login-card{ border-radius:26px; }
+  .login-logo .sb-logo{ width:56px; height:56px; border-radius:16px; }
+  .login-logo h1{ font-weight:900; }
+  @media (max-width: 560px){
+    .kpi .val{ font-size:1.35rem; }
+    .resumo-dia .total{ font-size:2.05rem; }
+    .ficha-valor{ font-size:1.45rem; }
+    .ficha-card{ padding:16px; }
+  }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#23714F">
+<meta name="theme-color" content="#163A8C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Rota Certa">
@@ -498,14 +596,14 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/></symbol>
 </svg>
-<div id="tela-abrindo" aria-live="polite"><div class="sb-logo" id="abrindo-logo">RC</div><div class="gira"></div><div style="font-size:.86rem;color:var(--ink-soft);">Abrindo o Rota Certa…</div></div>
+<div id="tela-abrindo" aria-live="polite"><div class="sb-logo" id="abrindo-logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" style="fill:color-mix(in srgb, var(--brand) 84%, #fff)"/><path d="M22 80 C 22 60, 50 66, 50 50 S 70 38, 70 32" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 12"/><circle cx="22" cy="80" r="7" fill="#fff"/><path d="M70 14c-10 0-17 7.5-17 16.5C53 43 70 56 70 56s17-13 17-25.5C87 21.5 80 14 70 14Z" fill="#F28C1E"/><path d="M62.5 30.5l5 5 9-9.5" fill="none" stroke="#163A8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="gira"></div><div style="font-size:.86rem;color:var(--ink-soft);">Abrindo o Rota Certa…</div></div>
 <div id="carregando"></div>
 <div id="marca-dagua"><span>Rota Certa</span></div>
 
 <div id="tela-login" class="tela-cheia">
   <div class="login-card card-block">
     <div class="login-logo">
-      <div class="sb-logo" id="login-logo">RC</div>
+      <div class="sb-logo" id="login-logo"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" style="fill:color-mix(in srgb, var(--brand) 84%, #fff)"/><path d="M22 80 C 22 60, 50 66, 50 50 S 70 38, 70 32" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 12"/><circle cx="22" cy="80" r="7" fill="#fff"/><path d="M70 14c-10 0-17 7.5-17 16.5C53 43 70 56 70 56s17-13 17-25.5C87 21.5 80 14 70 14Z" fill="#F28C1E"/><path d="M62.5 30.5l5 5 9-9.5" fill="none" stroke="#163A8C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div><h1 id="login-titulo">Rota Certa</h1><p>Sistema de cobrança porta a porta</p></div>
     </div>
     <p style="font-size:.88rem;color:var(--ink-soft);margin:0 0 14px;">Entre com a chave da sua empresa, seu usuário e sua senha.</p>
@@ -3025,7 +3123,8 @@ let FOTOS = {};                       // id do usuário -> foto (data:image/...)
 EMPRESA.cor = EMPRESA.cor || '';
 EMPRESA.logo = EMPRESA.logo || '';
 EMPRESA.marcaDagua = !!EMPRESA.marcaDagua;
-const COR_PADRAO = '#23714F';
+const COR_PADRAO = '#163A8C';
+const COR_ANTIGA = '#23714F';   // cor padrão da versão anterior: quem não escolheu outra passa para o azul
 
 // ---------- avisos e janelas ----------
 function toast(msg, ok){
@@ -3190,7 +3289,7 @@ function luminancia(hex){
 }
 // escurece cores muito claras para o texto branco continuar legível nos botões
 function corSegura(hex){
-  if(!/^#[0-9a-f]{6}$/i.test(hex || '')) return COR_PADRAO;
+  if(!/^#[0-9a-f]{6}$/i.test(hex || '') || hex.toLowerCase() === COR_ANTIGA.toLowerCase()) return COR_PADRAO;
   let rgb = [1, 3, 5].map(i => parseInt(hex.substr(i, 2), 16)), n = 0;
   const toHex = a => '#' + a.map(x => Math.round(x).toString(16).padStart(2, '0')).join('');
   while(luminancia(toHex(rgb)) > 0.22 && n < 20){ rgb = rgb.map(x => x * 0.9); n++; }
@@ -3216,8 +3315,7 @@ function temaDoLogin(){
     if(!t) return;
     document.documentElement.style.setProperty('--brand', corSegura(t.cor || COR_PADRAO));
     const ll = document.getElementById('login-logo');
-    ll.innerHTML = t.logo ? `<img src="${t.logo}" alt="">` : h(iniciaisDe(t.nome || 'Rota Certa'));
-    const al = document.getElementById('abrindo-logo'); if(al) al.innerHTML = ll.innerHTML;
+    if(t.logo){ ll.innerHTML = `<img src="${t.logo}" alt="">`; const al = document.getElementById('abrindo-logo'); if(al) al.innerHTML = ll.innerHTML; }
     if(t.nome) document.getElementById('login-titulo').textContent = t.nome;
   } catch(e){}
 }
@@ -3334,7 +3432,7 @@ async function aplicarNovaSenha(s){
 }
 
 // ---------- Minha empresa ----------
-const CORES = ['#23714F', '#1D5FA8', '#0F766E', '#6D3FB5', '#B23A48', '#B45309', '#374151'];
+const CORES = ['#163A8C', '#23714F', '#1D5FA8', '#0F766E', '#6D3FB5', '#B23A48', '#B45309', '#374151'];
 let logoPendente, corPendente;
 function renderEmpresa(){
   logoPendente = undefined; corPendente = EMPRESA.cor || COR_PADRAO;

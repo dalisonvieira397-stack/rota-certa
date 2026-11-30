@@ -1,6 +1,6 @@
 // Rota Certa — guarda o aplicativo no aparelho para abrir sem internet.
 // Os dados (Supabase) nunca passam por aqui.
-const VERSAO = 'rc-v1';
+const VERSAO = 'rc-v2';   // mude o número a cada versão nova para os celulares atualizarem
 const LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.8/dist/umd/supabase.js';
 const BASE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', LIB];
 self.addEventListener('install', e => {
