@@ -1144,7 +1144,17 @@ function fichasDoDia(cobradorId){
 // fichas atrasadas (a cobrar com data que já passou): ficam sempre na rota do cobrador, no começo da lista
 function ehAtrasadaRota(f){ return f.status === 'pendente' && !f.pendencia && !f.cancelada && !f.quitada && !!f.vencimento && f.vencimento < HOJE; }
 function fichasAtrasadasRota(cobradorId){ return ordenarPorRota(fichas.filter(f => f.cobradorId === cobradorId && ehAtrasadaRota(f))); }
-function fichasDaRota(cobradorId){ return fichasAtrasadasRota(cobradorId).concat(fichasDoDia(cobradorId)); }
+// a ordem que o cobrador salvou manda; fichas ainda sem posição: atrasadas primeiro, depois pelo nº
+function ordenarRotaDia(lista){
+  return lista.slice().sort((a, b) => {
+    const oa = (a.ordem == null) ? 1e12 : a.ordem, ob = (b.ordem == null) ? 1e12 : b.ordem;
+    if(oa !== ob) return oa - ob;
+    const xa = ehAtrasadaRota(a) ? 0 : 1, xb = ehAtrasadaRota(b) ? 0 : 1;
+    if(xa !== xb) return xa - xb;
+    return String(a.numero).localeCompare(String(b.numero));
+  });
+}
+function fichasDaRota(cobradorId){ return ordenarRotaDia(fichasAtrasadasRota(cobradorId).concat(fichasDoDia(cobradorId))); }
 function trazerAtrasadaLocal(f){ if(f && ehAtrasadaRota(f)){ f.vencimento = HOJE; if(f._row) f._row.data_cobranca = HOJE; } }
 // dias anteriores sem fechamento: [{ cobrador_id, data, enviado, dinheiro, pix, pagas, remarcadas }]
 let diasSemFechamento = [];
@@ -1172,7 +1182,7 @@ function renderCobrador(){
 
   const doDia = fichasDoDia(cobradorId);
   const atrasadas = fichasAtrasadasRota(cobradorId);
-  const rota = aplicarPasses(cobradorId, atrasadas.concat(doDia));
+  const rota = aplicarPasses(cobradorId, fichasDaRota(cobradorId));
   const enviado = enviosDia[cobradorId] === true;
   const posicao = new Map(rota.map((f, i) => [f, i + 1]));
   const busca = normalizaTxt(document.getElementById('busca-rota')?.value || '');
@@ -1200,7 +1210,7 @@ function renderCobrador(){
   document.getElementById('rd-prog').style.width = (doDia.length ? Math.round(feitas / doDia.length * 100) : 0) + '%';
   document.getElementById('rd-prog-txt').textContent = doDia.length
     ? `${feitas} de ${doDia.length} ficha(s) visitada(s)` + (pendentes.length ? ` · faltam ${pendentes.length}` : '') + (naoVis ? ` · ${naoVis} não visitada(s), ficam para amanhã` : '') : 'Nenhuma ficha vence hoje.';
-  if(atrasadas.length) document.getElementById('rd-prog-txt').textContent += ` · ${atrasadas.length} atrasada(s) no começo da lista`;
+  if(atrasadas.length) document.getElementById('rd-prog-txt').textContent += ` · ${atrasadas.length} atrasada(s) na lista`;
   document.getElementById('rodape-dia').innerHTML = avisoDiasSemFechamento(cobradorId);
 
   const envioBox = document.getElementById('envio-dia');
@@ -3627,6 +3637,7 @@ async function salvarOrdem(bt){
   bt.disabled = true;
   try {
     await aplicarOrdemRota(cobradorId, chaves);
+    if(ORG.escopo === 'hoje' && typeof gravarPasses === 'function') gravarPasses(cobradorId, []);   // a ordem nova vale mais que os "Passe" de hoje
     modal.fechar();
     renderCobrador(); if(UI.papel === 'admin') renderCobradores();
     toast('Ordem da rota salva.', true);
